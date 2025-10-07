@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Lista de Tareas</h1>
+        <div class="task-stats">
+            <span id="count-pendientes">Pendientes: 0</span> |
+            <span id="count-proceso">En proceso: 0</span>
+        </div>
+        <div class="task-filter">
+            <button id="filter-todas" class="filter-btn active">Todas</button>
+            <button id="filter-pendientes" class="filter-btn">Pendientes</button>
+            <button id="filter-proceso" class="filter-btn">En proceso</button>
+        </div>
+        <div class="search">
+            <form>
+                <input type="text" placeholder="Agregar tarea...">
+                <input type="text" class="section-input" placeholder="Sección ( Trabajo, Personal)">
+                <input type="date" class="date-input" >
+                <input type="time" class="time-input" >
+                <button class="btn-add">+</button>
+    <div class="section-filter" style="text-align:center; margin-bottom:18px;"></div>
+            </form>
+        </div>
+        <div class="li-container">
+            <ul>
+                
+            </ul>
+        </div>
+        <div class="empty">
+            <p>No tienes tareas pendientes.</p>
+        </div>
+    </div>
+    <script src="hola.js"></script>
+</body>
+</html>

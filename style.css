@@ -1,0 +1,151 @@
+/*
+  Clean, modern stylesheet for Gestor de Tareas
+*/
+
+:root{
+  --bg-gradient-1: #f8ffae;
+  --bg-gradient-2: #43c6ac;
+  --accent: #0984e3;
+  --muted: #636e72;
+  --card: #ffffff;
+  --glass-border: rgba(224,234,252,0.9);
+}
+
+html,body{
+  height:100%;
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color: #222;
+}
+
+.container {
+  background: rgba(255,255,255,0.96);
+  max-width: 720px;
+  margin: 48px auto;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(11,22,50,0.12);
+  padding: 28px;
+  border: 1px solid var(--glass-border);
+}
+
+h1{
+  margin:0 0 14px 0;
+  font-size:1.9rem;
+  text-align:center;
+  color:var(--accent);
+  letter-spacing:1.6px;
+}
+
+.task-stats{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  color:var(--muted);
+  font-weight:600;
+  margin-bottom:12px;
+}
+
+.task-filter{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.filter-btn{
+  background:transparent;
+  border:1px solid rgba(0,0,0,0.06);
+  padding:8px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  color:var(--accent);
+  font-weight:600;
+  box-shadow:0 6px 18px rgba(11,22,50,0.06);
+}
+.filter-btn.active{
+  background:linear-gradient(90deg, #43c6ac, #66d6b1);
+  color:#fff;
+  border-color:transparent;
+}
+
+.section-filter{ /* container for dynamic section buttons */
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.section-filter .filter-btn{
+  padding:6px 12px;
+  font-size:0.95rem;
+}
+
+form{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+input[type="text"], input[type="date"], input[type="time"], .section-input{
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(0,0,0,0.08);
+  background:#f7f9fc;
+  font-size:0.98rem;
+}
+.section-input{ min-width:160px; max-width:220px; }
+input[type="date"], input[type="time"]{ min-width:140px; }
+
+input:focus{ outline:none; box-shadow:0 6px 20px rgba(9,132,227,0.08); border-color:var(--accent); }
+
+.btn-add{
+  background:linear-gradient(90deg,#43c6ac,#66d6b1);
+  border:none; color:#fff; padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:700;
+  box-shadow:0 8px 28px rgba(11,22,50,0.08);
+}
+.btn-add:hover{ transform:translateY(-2px); }
+
+.li-container{ margin-top:18px; }
+ul{ list-style:none; padding:0; margin:0; }
+
+li{
+  display:flex; gap:12px; align-items:center; background:linear-gradient(90deg,#fff,#f6f9ff);
+  padding:12px 14px; border-radius:12px; margin-bottom:12px; border:1px solid rgba(0,0,0,0.04);
+  box-shadow:0 6px 18px rgba(11,22,50,0.04); transition:transform .18s ease, box-shadow .18s ease;
+}
+li:hover{ transform:translateY(-4px); box-shadow:0 14px 36px rgba(11,22,50,0.08); }
+
+li p{ margin:0; flex:1; font-weight:600; color:#203040; }
+li span{ color:var(--muted); font-size:0.95rem; margin-left:6px; }
+
+.btn-delete, .btn-complete, .btn-inprogress{ padding:8px 12px; border-radius:8px; border:none; cursor:pointer; font-weight:700; }
+.btn-delete{ background:#ff6b6b; color:#fff }
+.btn-delete:hover{ opacity:0.95 }
+.btn-complete{ background:#2ecc71; color:#fff }
+.btn-inprogress{ background:#ffd166; color:#2d3436 }
+
+/* Visual states */
+li[data-status="proceso"]{ border-left:6px solid #ffd166; background:linear-gradient(90deg,#fff8e6,#fff9f0); }
+li[data-status="completada"]{ opacity:0.65; text-decoration:line-through; filter:grayscale(.15); }
+
+.fade-in{ animation:fadeIn .5s ease both; }
+@keyframes fadeIn{ from{ opacity:0; transform:translateY(-8px);} to{ opacity:1; transform:translateY(0);} }
+
+.empty{ text-align:center; color:var(--muted); font-weight:600; margin-top:18px }
+
+/* Responsive tweaks */
+@media (max-width:640px){
+  .container{ margin:18px; padding:18px }
+  .section-input, input[type="date"], input[type="time"]{ min-width:120px }
+  .btn-add{ width:100%; }
+  form{ flex-direction:column; gap:8px }
+}
